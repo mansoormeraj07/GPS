@@ -74,7 +74,7 @@ fi
 log "Running all tests on the new code (1-3 minutes)..."
 if APP_ENV=testing APP_URL=http://localhost SESSION_SECURE_COOKIE=false DB_CONNECTION=sqlite DB_DATABASE=:memory: CACHE_STORE=array SESSION_DRIVER=array MAIL_MAILER=array \
    "$PHP" -d memory_limit=1024M artisan test > "$KIT/deploy-tests.txt" 2>&1; then
-  log "TESTS: ALL PASSED ($(grep -Eo 'Tests: +[0-9]+ passed' "$KIT/deploy-tests.txt" | head -1))"
+  log "TESTS: ALL PASSED ($(sed 's/\x1b\[[0-9;]*m//g' "$KIT/deploy-tests.txt" | grep -Eo '[0-9]+ passed' | tail -1))"
 else
   tail -n 60 "$KIT/deploy-tests.txt" >> "$LOG"
   log "TESTS: SOME FAILED – the live site was NOT changed. Commit ${SHA:0:7} skipped."
@@ -117,10 +117,14 @@ fi
 "$PHP" artisan optimize:clear >> "$LOG" 2>&1
 "$PHP" artisan view:cache >> "$LOG" 2>&1
 
-# The deploy script updates itself from the repo for the next run
-[ -f "$WORK/deploy/deploy.sh" ] && cp "$WORK/deploy/deploy.sh" "$KIT/deploy.sh"
-
 echo "$SHA" > "$STATE"
 rm -f "$FAILED"
-rm -rf "$WORK"
 log "===== DONE: commit ${SHA:0:7} is live. ====="
+
+# The deploy script updates itself from the repo for the next run. mv (not cp) gives the file a
+# new inode, so this running copy is not changed under bash's feet.
+if [ -f "$WORK/deploy/deploy.sh" ]; then
+  cp "$WORK/deploy/deploy.sh" "$KIT/deploy.sh.new" && mv -f "$KIT/deploy.sh.new" "$KIT/deploy.sh"
+fi
+rm -rf "$WORK"
+exit 0
