@@ -57,9 +57,11 @@ fi
 tar -xzf "$KIT/release.tar.gz" -C "$WORK" --strip-components=1 || { log "STOPPED: could not unpack the download."; exit 1; }
 rm -f "$KIT/release.tar.gz"
 
-# ---- 2. tests on the downloaded code (uses the live vendor folder, read-only)
+# ---- 2. tests on the downloaded code
+# vendor = hard links to the live vendor files: takes no extra disk space, and the class loader
+# then loads THIS release's app/ folder (a symlink would load the live app's code instead).
 cd "$WORK" || exit 1
-ln -s "$APP/vendor" vendor
+cp -al "$APP/vendor" vendor 2>/dev/null || cp -a "$APP/vendor" vendor
 cp "$APP/.env" .env
 mkdir -p storage/framework/{cache/data,sessions,views,testing} storage/logs storage/app/private bootstrap/cache
 COMPOSER_CHANGED=0
