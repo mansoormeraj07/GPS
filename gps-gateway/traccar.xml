@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE properties SYSTEM 'http://java.sun.com/dtd/properties.dtd'>
+<!--
+  TrackPro GPS gateway – Traccar configuration.
+  Change the two marked values, then restart:  docker compose restart traccar
+  Reference: https://www.traccar.org/configuration-file/  and  https://www.traccar.org/forward/
+-->
+<properties>
+
+    <!-- Traccar's own small database (devices you add in its web page). Stored in ./data -->
+    <entry key='database.driver'>org.h2.Driver</entry>
+    <entry key='database.url'>jdbc:h2:./data/database</entry>
+    <entry key='database.user'>sa</entry>
+    <entry key='database.password'></entry>
+
+    <!-- ===== FORWARD EVERY POSITION TO TRACKPRO ===== -->
+    <entry key='forward.enable'>true</entry>
+    <entry key='forward.type'>json</entry>
+    <!-- CHANGE 1: your TrackPro address. CHANGE 2: the same long random token as TRACCAR_FORWARD_TOKEN in TrackPro's .env -->
+    <entry key='forward.url'>https://YOUR-DOMAIN/api/ingest/v1/traccar?token=PUT-THE-SAME-LONG-RANDOM-TOKEN-HERE</entry>
+    <!-- If TrackPro is briefly unreachable, keep up to 10,000 positions and retry -->
+    <entry key='forward.retry.enable'>true</entry>
+    <entry key='forward.retry.limit'>10000</entry>
+
+    <!-- TrackPro applies its own checks, so Traccar should pass everything on -->
+    <entry key='filter.enable'>false</entry>
+    <entry key='geocoder.enable'>false</entry>
+
+    <!-- Logging -->
+    <entry key='logger.level'>info</entry>
+
+</properties>

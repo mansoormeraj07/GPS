@@ -1,0 +1,34 @@
+# =====================================================================
+#  TrackPro GPS – GPS INGESTION GATEWAY (runs on a separate VPS, NOT on cPanel)
+# ---------------------------------------------------------------------
+#  Traccar (open source) receives the TCP/UDP connections of real GPS
+#  trackers, decodes each manufacturer's protocol, and forwards every
+#  position to TrackPro as JSON over HTTPS:
+#      POST https://YOUR-DOMAIN/api/ingest/v1/traccar?token=...
+#  TrackPro itself never needs an open TCP port.
+#
+#  Start:   docker compose up -d
+#  Logs:    docker compose logs -f traccar
+#  Stop:    docker compose down
+# =====================================================================
+services:
+  traccar:
+    image: traccar/traccar:latest
+    container_name: trackpro-gateway
+    restart: unless-stopped
+    ports:
+      # Traccar web page – used only to add devices. Restrict it in the firewall to your own IP.
+      - "8082:8082"
+      # One port per protocol you use. Keep only the lines you need.
+      - "5001:5001"          # gps103 (Coban TK103)
+      - "5004:5004"          # gl200 (Queclink)
+      - "5013:5013"          # h02 (Sinotrack)
+      - "5020:5020"          # meitrack
+      - "5023:5023"          # gt06 (Concox)
+      - "5027:5027"          # teltonika (TCP)
+      - "5027:5027/udp"      # teltonika (UDP)
+      - "5046:5046"          # ruptela
+    volumes:
+      - ./traccar.xml:/opt/traccar/conf/traccar.xml:ro
+      - ./data:/opt/traccar/data
+      - ./logs:/opt/traccar/logs

@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+/* Tell Tailwind where class names are written, so it only builds what is used */
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+@source '../../app/**/*.php';
+
+/* ---------------------------------------------------------------
+   TrackPro brand colours – use as bg-navy-900, text-brand-600 ...
+   --------------------------------------------------------------- */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --color-navy-950: #060f2a;
+    --color-navy-900: #0a1a3f;
+    --color-navy-800: #102554;
+    --color-navy-700: #1a3268;
+
+    --color-brand-50: #eef4ff;
+    --color-brand-100: #dbe7ff;
+    --color-brand-200: #bcd3ff;
+    --color-brand-500: #2f7bff;   /* electric blue */
+    --color-brand-600: #1d63f0;
+    --color-brand-700: #154fc7;
+
+    --color-moving: #0ca30c;
+    --color-idle: #e09a00;
+    --color-offline: #8f96a3;
+}
+
+/* ---------------------------------------------------------------
+   Reusable form and button styles (used in the Blade forms)
+   --------------------------------------------------------------- */
+@layer components {
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+    .form-input {
+        @apply block h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 shadow-xs outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 aria-invalid:border-red-500 aria-invalid:focus:ring-red-500/15;
+    }
+    .form-hint {
+        @apply mt-1 text-xs text-slate-500;
+    }
+    .form-error {
+        @apply mt-1 text-xs font-medium text-red-600;
+    }
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger {
+        @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition focus:ring-4 focus:outline-none disabled:opacity-60;
+    }
+    .btn-primary {
+        @apply bg-brand-600 text-white shadow-sm shadow-brand-600/30 hover:bg-brand-700 focus:ring-brand-500/30;
+    }
+    .btn-secondary {
+        @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus:ring-slate-400/20;
+    }
+    .btn-danger {
+        @apply border border-red-200 bg-white text-red-600 hover:bg-red-50 focus:ring-red-500/20;
+    }
+    .btn-sm {
+        @apply h-8 px-3 text-xs;
+    }
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-inset;
+    }
+    .table-head {
+        @apply border-y border-slate-100 bg-slate-50/70 text-left text-[11px] tracking-wide text-slate-500 uppercase;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer base {
+    body {
+        @apply bg-slate-50 text-slate-900 antialiased;
+    }
+}
+
+/* Thin scrollbars inside the sidebar and lists */
+.thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.35) transparent;
+}
+
+/* Leaflet sits under dropdown menus */
+.leaflet-container {
+    font-family: inherit;
+    z-index: 0;
+}
+
+/* Map marker: a coloured dot with a white ring */
+.vehicle-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgb(15 23 42 / 0.45);
+}
+
+/* Registration number label next to live map markers */
+.plate-label {
+    border: 0;
+    border-radius: 6px;
+    background: rgb(10 26 63 / 0.88);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    box-shadow: none;
+}
+.plate-label::before {
+    display: none;
+}
