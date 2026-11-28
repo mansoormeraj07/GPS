@@ -26,6 +26,7 @@ use App\Http\Controllers\Client\VehicleController as ClientVehicleController;
 use App\Http\Controllers\Client\UserController as ClientUserController;
 use App\Http\Controllers\ComingSoonController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ManifestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -42,6 +43,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 
 // Portal logo and favicon (public, the login page needs them) – Branding update
+// Installable app (PWA): manifest with the portal name and colour
+Route::get('/manifest.webmanifest', ManifestController::class)->name('pwa.manifest');
+
 Route::get('/branding/{type}', BrandingAssetController::class)->whereIn('type', ['logo', 'favicon'])->name('branding.asset');
 
 Route::middleware('guest')->group(function () {

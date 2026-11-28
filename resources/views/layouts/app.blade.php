@@ -33,5 +33,6 @@
         </main>
     </div>
 </div>
+@include('partials.install-app')
 </body>
 </html>

@@ -30,6 +30,7 @@ class BrandingComposer
             'faviconUrl' => $b->faviconUrl(),
             'faviconType' => $b->faviconType(),
             'css' => $b->cssVariables(),
+            'themeColor' => $b->isDefaultColor() ? '#1d63f0' : Branding::shades((string) $b->get('color'))[600],
             'supportEmail' => $b->get('support_email'),
             'supportPhone' => $b->get('support_phone'),
             'companyLogoUrl' => $b->companyLogoUrl($company),

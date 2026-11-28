@@ -94,6 +94,9 @@
                     <div class="truncate text-xs text-slate-500">{{ $user->email }}</div>
                     <div class="mt-1 text-[11px] font-medium text-brand-600">{{ $subtitle }}</div>
                 </div>
+                <a href="#" data-install-trigger hidden class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    <i data-lucide="smartphone" class="size-4"></i> Install app
+                </a>
                 <a href="{{ route('account.password') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
                     <i data-lucide="key-round" class="size-4"></i> Change password
                 </a>

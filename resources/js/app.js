@@ -13,6 +13,7 @@ import { initLiveTracking } from './live-tracking';
 import { initPlayback } from './playback';
 import { registerAlertsBell } from './alerts-bell';
 import { initGeofenceEditor, initGeofenceMap } from './geofences';
+import { initPwa } from './pwa';
 
 // Remembers whether the sidebar is collapsed, even after a page reload.
 Alpine.data('layout', () => ({
@@ -37,6 +38,7 @@ Alpine.data('layout', () => ({
 }));
 
 registerAlertsBell();   // notification bell in the top bar (Phase 6)
+initPwa();              // installable app + "Install app" popup
 
 window.Alpine = Alpine;
 Alpine.start();

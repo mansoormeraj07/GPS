@@ -81,6 +81,9 @@ import {
     Upload,
     Save,
     Type,
+    // Installable app
+    Share,
+    Download,
 } from 'lucide';
 
 export const ICONS = {
@@ -159,6 +162,8 @@ export const ICONS = {
     Upload,
     Save,
     Type,
+    Share,
+    Download,
 };
 
 export function initIcons() {
