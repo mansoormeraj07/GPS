@@ -64,8 +64,9 @@ cd "$WORK" || exit 1
 cp -al "$APP/vendor" vendor 2>/dev/null || cp -a "$APP/vendor" vendor
 cp "$APP/.env" .env
 mkdir -p storage/framework/{cache/data,sessions,views,testing} storage/logs storage/app/private bootstrap/cache
+# Packages: only the "require" / "require-dev" lists matter (formatting changes are ignored)
 COMPOSER_CHANGED=0
-cmp -s "$WORK/composer.json" "$APP/composer.json" || COMPOSER_CHANGED=1
+"$PHP" -r '$a=json_decode(file_get_contents($argv[1]),true);$b=json_decode(file_get_contents($argv[2]),true);foreach(["require","require-dev"] as $k){$x=$a[$k]??[];$y=$b[$k]??[];ksort($x);ksort($y);if($x!==$y)exit(1);}exit(0);' "$WORK/composer.json" "$APP/composer.json" || COMPOSER_CHANGED=1
 if [ "$COMPOSER_CHANGED" = 1 ]; then
   log "composer.json changed: packages will be updated after the tests of the current packages pass."
 fi
